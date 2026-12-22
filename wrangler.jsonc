@@ -2,7 +2,8 @@
   "name": "factura-proxy",
   "main": "src/index.js",
   "compatibility_date": "2024-01-01",
-  "workers_dev": true,
+  // Apagado a propósito para no gastar API. Para encenderlo: true y `npx wrangler deploy`.
+  "workers_dev": false,
   // Apagado: las versiones antiguas quedarían accesibles sin control de sesión.
   "preview_urls": false,
   // Datos públicos: son los mismos que lleva la app. Los permisos los pone RLS en Supabase.
