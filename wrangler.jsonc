@@ -1,0 +1,14 @@
+{
+  "name": "factura-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2024-01-01",
+  // Datos públicos: son los mismos que lleva la app. Los permisos los pone RLS en Supabase.
+  "vars": {
+    "SUPABASE_URL": "https://nipgbqzfxmixocysintu.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_OZc1K3QTG5NxQAUWFJyIxQ_AdQgAKxR"
+  },
+  // Peticiones por usuario y minuto
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
