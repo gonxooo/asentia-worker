@@ -83,7 +83,7 @@ async function enviar({ imageBase64, datos }, usuario, env) {
         <p><strong>Tipo:</strong> ${escapar(datos.clasificacion)}</p>
         ${datos.aviso ? `<p style="color:orange"><strong>Aviso:</strong> ${escapar(datos.aviso)}</p>` : ''}
       `,
-      attachments: [{ filename: 'factura.jpg', content: imageBase64 }],
+      attachments: [{ filename: imageBase64.startsWith('JVBERi') ? 'factura.pdf' : 'factura.jpg', content: imageBase64 }],
     }),
   });
   return responder(await emailResponse.text(), emailResponse.status);

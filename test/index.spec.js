@@ -61,7 +61,9 @@ it('el correo va a la gestoria del usuario aunque se pida otro destino, y escapa
 	await pedir('/send', { ...FACTURA, destinatario: 'victima@example.com' });
 	expect(llamadas[0].body.to).toEqual(['gestoria@example.com']);
 	expect(llamadas[0].body.html).not.toContain('<script>');
+	expect(llamadas[0].body.attachments[0].filename).toBe('factura.jpg');
 	perfil[0].gestorias = null;
-	await pedir('/send', FACTURA);
+	await pedir('/send', { ...FACTURA, imageBase64: 'JVBERiAAAA' });
 	expect(llamadas[1].body.to).toEqual(['asesor@example.com']);
+	expect(llamadas[1].body.attachments[0].filename).toBe('factura.pdf');
 });
